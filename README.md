@@ -2,6 +2,12 @@
 
 A Next.js portfolio template with two looks: a modern home screen and a Windows 98 style desktop.
 
+![retro-portfolio-template](docs/preview.png)
+
+| Home screen | Retro desktop |
+| --- | --- |
+| ![Home screen](docs/home.png) | ![Retro desktop](docs/retro.png) |
+
 - Next.js 15, React 19, Tailwind CSS, TypeScript
 - Draggable folders and windows, projects page, personal archive page
 - Placeholder text and pictures for you to replace
