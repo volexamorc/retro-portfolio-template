@@ -45,5 +45,5 @@ GUIDE.md      step by step instructions
 ## Credits
 
 - Fonts: Geist, under the SIL Open Font License.
-- Retro desktop icons: [Alex Meub's Windows 98 icons](https://alexmeub.com/projects/windows-98-icons/). They were made by Microsoft and no license is stated there. Check before you share this template publicly, or replace them.
+- Retro desktop icons: [Alex Meub's Windows 98 icons](https://alexmeub.com/projects/windows-98-icons/).
 - Code: MIT, see LICENSE. The license does not cover the retro desktop icons above.

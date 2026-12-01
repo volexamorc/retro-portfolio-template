@@ -277,4 +277,4 @@ Not sure where something is? Search for its text. In VS Code, press `Ctrl + Shif
 
 - Every visit starts on the home screen. Add `?layout=2` to the address to open the retro desktop.
 - The terminal icon on the retro desktop is only for looks.
-- Fonts are Geist, under the SIL Open Font License. The retro icons come from [Alex Meub's Windows 98 icons](https://alexmeub.com/projects/windows-98-icons/). They were made by Microsoft and no license is stated there. Check before you share this template publicly.
+- Fonts are Geist, under the SIL Open Font License. The retro icons come from [Alex Meub's Windows 98 icons](https://alexmeub.com/projects/windows-98-icons/).
