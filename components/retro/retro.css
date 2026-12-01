@@ -1,0 +1,685 @@
+/* the retro desktop (layout 2). Every rule starts with .r98, so nothing touches layout 1 */
+.r98 {
+  --face: #c0c0c0;
+  --navy: #000080;
+  --tb: 40px;
+  --tbh: calc(var(--tb) + env(safe-area-inset-bottom, 0px));
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #008080;
+  color: #000;
+  font:
+    12px/1.35 Tahoma,
+    Verdana,
+    "DejaVu Sans",
+    Geneva,
+    sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+.r98.is-phone {
+  --tb: 52px;
+  font-size: 14px;
+}
+:where(.r98) *,
+:where(.r98) *::before,
+:where(.r98) *::after {
+  box-sizing: border-box;
+}
+:where(.r98) button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: default;
+  text-align: left;
+}
+:where(.r98) img {
+  image-rendering: pixelated;
+}
+:where(.r98) a {
+  color: inherit;
+}
+:where(.r98) ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.r98 [hidden] {
+  display: none !important;
+}
+:where(.r98) :focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
+.r98-text {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* raised, sunken and pressed edges */
+.r98-raised {
+  background: var(--face);
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset 1px 1px #fff,
+    inset -2px -2px #808080,
+    inset 2px 2px #dfdfdf;
+}
+.r98-raised:active:not(:disabled),
+.r98-raised.is-down {
+  box-shadow:
+    inset -1px -1px #fff,
+    inset 1px 1px #0a0a0a,
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px #808080;
+}
+.r98-sunken {
+  background: #fff;
+  box-shadow:
+    inset -1px -1px #fff,
+    inset 1px 1px #808080,
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px #0a0a0a;
+}
+.r98-sunken-thin {
+  box-shadow:
+    inset 1px 1px #808080,
+    inset -1px -1px #fff;
+}
+
+/* Desktop icons */
+.r98-icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 88px;
+  padding: 6px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  touch-action: none;
+  will-change: transform;
+}
+.r98-icon img {
+  width: 64px;
+  height: 64px;
+  pointer-events: none;
+}
+.r98-ilabel {
+  max-width: 86px;
+  padding: 1px 3px;
+  font-size: 13px;
+  line-height: 15px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.r98-icon.is-sel img {
+  opacity: 0.7;
+}
+.r98-icon.is-sel .r98-ilabel {
+  background: var(--navy);
+  outline: 1px dotted #ff0;
+}
+.r98-icon:focus-visible {
+  outline: none;
+}
+.r98-icon:focus-visible .r98-ilabel {
+  background: var(--navy);
+  outline: 1px dotted #ff0;
+}
+
+/* Windows */
+.r98-win {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  padding: 3px;
+  background: var(--face);
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset 1px 1px #dfdfdf,
+    inset -2px -2px #808080,
+    inset 2px 2px #fff,
+    0 12px 30px rgba(0, 0, 0, 0.3);
+  animation: r98-in 140ms cubic-bezier(0.23, 1, 0.32, 1);
+  outline: none;
+}
+.r98-win.is-max {
+  left: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: calc(100% - var(--tbh)) !important;
+}
+.r98.is-phone .r98-win {
+  left: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: calc(100% - var(--tbh)) !important;
+  padding-top: calc(3px + env(safe-area-inset-top, 0px));
+  animation: r98-up 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes r98-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes r98-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.r98-title {
+  flex: none;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 2px 0 3px;
+  color: #fff;
+  font-weight: 700;
+  background: linear-gradient(90deg, #808080, #b5b5b5);
+  touch-action: none;
+}
+.r98-win.is-active .r98-title {
+  background: linear-gradient(90deg, #000080, #1084d0);
+}
+.r98-title img {
+  flex: none;
+  pointer-events: none;
+}
+.r98-title-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.r98-tbtn {
+  flex: none;
+  width: 18px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+}
+.r98-tbtn.r98-close {
+  margin-left: 2px;
+}
+.r98.is-phone .r98-title {
+  height: 48px;
+  gap: 8px;
+  padding: 0 4px 0 8px;
+}
+.r98.is-phone .r98-tbtn {
+  width: 48px;
+  height: 40px;
+  position: relative;
+}
+.r98.is-phone .r98-tbtn::after {
+  content: "";
+  position: absolute;
+  inset: -4px -2px;
+}
+.r98-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 4px;
+}
+.r98-pane {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.r98-addr {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 2px;
+}
+.r98-field {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  padding: 4px 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.r98-status {
+  flex: none;
+  display: flex;
+  gap: 3px;
+}
+.r98-status-main {
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  padding: 4px 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Works: the files */
+.r98-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  align-content: start;
+  gap: 4px;
+  padding: 10px;
+}
+.r98-file {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 4px 8px;
+  text-align: center;
+  touch-action: manipulation;
+}
+.r98-thumb {
+  position: relative;
+  width: 120px;
+  height: 76px;
+  border: 1px solid #000;
+  background: #808080;
+  overflow: hidden;
+}
+.r98-thumb img {
+  object-fit: cover;
+  image-rendering: auto;
+}
+.r98-fname {
+  max-width: 100%;
+  padding: 0 3px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 15px;
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) and (pointer: fine) {
+  .r98-file:hover .r98-fname {
+    background: var(--navy);
+    color: #fff;
+  }
+}
+.r98-file:active .r98-fname,
+.r98-file:focus-visible .r98-fname {
+  background: var(--navy);
+  color: #fff;
+}
+.r98-file:active .r98-thumb {
+  opacity: 0.75;
+}
+.r98.is-phone .r98-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 8px 4px;
+}
+.r98.is-phone .r98-file {
+  min-height: 44px;
+}
+.r98.is-phone .r98-thumb {
+  width: min(100%, 150px);
+  height: 92px;
+}
+
+/* Project and archive text */
+.r98-doc {
+  padding: 16px 18px 24px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.r98.is-phone .r98-doc {
+  padding: 14px 14px 28px;
+  font-size: 15px;
+}
+.r98-doc p {
+  margin: 0 0 12px;
+}
+.r98-eyebrow {
+  color: #555;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.r98-h {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+.r98-paper .r98-h {
+  margin-top: 22px;
+}
+.r98-lead {
+  font-weight: 700;
+}
+.r98-rule {
+  border: 0;
+  border-top: 1px solid #808080;
+  border-bottom: 1px solid #fff;
+  margin: 14px 0;
+}
+.r98-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.r98-chip {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+.r98-note {
+  color: #555;
+  font-size: 12px;
+}
+.r98-cta {
+  display: inline-flex;
+  margin: 6px 0 14px;
+  text-decoration: none;
+}
+.r98-shots {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+.r98-shots a {
+  display: block;
+  border: 1px solid #000;
+  background: #d4d0c8;
+}
+.r98-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: auto;
+}
+.r98-paper {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 15px;
+}
+.r98-fig {
+  text-align: center;
+}
+.r98-fig img {
+  max-width: min(100%, 380px);
+  height: auto;
+  border: 1px solid #000;
+  image-rendering: auto;
+}
+.r98-viewer {
+  background: #000;
+  box-shadow:
+    inset -1px -1px #fff,
+    inset 1px 1px #808080,
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px #0a0a0a;
+  padding: 2px;
+}
+.r98-viewer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: auto;
+}
+
+/* Buttons and dialogs */
+.r98-btn {
+  min-width: 80px;
+  min-height: 26px;
+  padding: 4px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.r98-btn.is-primary {
+  outline: 1px solid #000;
+  outline-offset: -1px;
+}
+.r98-btn:disabled {
+  color: #808080;
+  text-shadow: 1px 1px #fff;
+}
+.r98.is-phone .r98-btn {
+  min-height: 44px;
+}
+.r98-footer {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 0 2px 2px;
+}
+.r98-dialog {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 8px 6px;
+}
+.r98-dialog-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.r98-dialog-row p {
+  margin: 4px 0 0;
+}
+.r98-dialog-btns {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Taskbar and Start menu */
+.r98-taskbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 99990;
+  height: var(--tbh);
+  padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  box-shadow:
+    inset 0 1px #dfdfdf,
+    inset 0 2px #fff;
+}
+.r98-start {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+}
+.r98-start img {
+  pointer-events: none;
+}
+.r98.is-phone .r98-start {
+  min-width: 78px;
+}
+.r98-grip {
+  flex: none;
+  width: 2px;
+  box-shadow:
+    inset 1px 0 #808080,
+    inset -1px 0 #fff;
+  margin: 1px 2px;
+}
+.r98-tasks {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.r98-tasks::-webkit-scrollbar {
+  display: none;
+}
+.r98-task {
+  flex: 0 1 190px;
+  min-width: 56px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  background-image: none;
+}
+.r98-task img {
+  flex: none;
+  pointer-events: none;
+}
+.r98-task span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.r98-task.is-down {
+  font-weight: 700;
+  background: repeating-conic-gradient(#c0c0c0 0 25%, #fff 0 50%) 0 0 / 2px 2px;
+}
+.r98.is-phone .r98-task {
+  flex-basis: 150px;
+}
+.r98-tray {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 10px;
+}
+.r98-tray a {
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .r98-tray a:hover {
+    text-decoration: underline;
+  }
+}
+.r98-menu {
+  position: absolute;
+  left: 3px;
+  bottom: var(--tbh);
+  z-index: 99995;
+  width: 272px;
+  display: flex;
+  padding: 3px;
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset 1px 1px #dfdfdf,
+    inset -2px -2px #808080,
+    inset 2px 2px #fff,
+    0 12px 30px rgba(0, 0, 0, 0.35);
+  animation: r98-in 120ms cubic-bezier(0.23, 1, 0.32, 1);
+  transform-origin: bottom left;
+}
+.r98-menu-band {
+  flex: none;
+  width: 28px;
+  background: linear-gradient(0deg, #000080, #1084d0);
+  color: #fff;
+  position: relative;
+}
+.r98-menu-band span {
+  position: absolute;
+  left: 4px;
+  bottom: 10px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.r98-menu-band i {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  margin-top: 4px;
+}
+.r98-menu ul {
+  flex: 1;
+  min-width: 0;
+}
+.r98-mi {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 13px;
+  text-decoration: none;
+}
+.r98.is-phone .r98-mi {
+  min-height: 48px;
+  font-size: 15px;
+}
+.r98-mi img {
+  flex: none;
+  pointer-events: none;
+}
+.r98-mi .r98-arrow {
+  margin-left: auto;
+  font-style: normal;
+}
+.r98-sub {
+  padding-left: 54px;
+  min-height: 40px;
+}
+.r98-mi:active,
+.r98-mi:focus-visible {
+  background: var(--navy);
+  color: #fff;
+  outline: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .r98-mi:hover {
+    background: var(--navy);
+    color: #fff;
+  }
+}
+.r98-sep {
+  height: 2px;
+  margin: 3px 2px;
+  border-top: 1px solid #808080;
+  border-bottom: 1px solid #fff;
+}
+.r98.is-phone .r98-menu {
+  width: min(320px, calc(100% - 6px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r98-win,
+  .r98-menu,
+  .r98.is-phone .r98-win {
+    animation: none;
+  }
+}
